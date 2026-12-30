@@ -58,9 +58,9 @@ export function HeroSection() {
         <ParticleWordmark
           text={PORTFOLIO.name}
           align="left"
-          fontSizeRatio={0.34}
-          minFontSize={110}
-          maxFontSize={270}
+          fontSizeRatio={0.27}
+          minFontSize={96}
+          maxFontSize={225}
           dotGap={6}
           className="w-full select-none"
         />

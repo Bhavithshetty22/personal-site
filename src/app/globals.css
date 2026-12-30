@@ -186,7 +186,7 @@ html.has-smooth-cursor * {
   z-index: 10;
   left: 3.4vw;
   top: 51%;
-  width: min(62vw, 860px);
+  width: min(56vw, 760px);
   transform: translateY(-48%);
   pointer-events: auto;
   overflow: visible;
