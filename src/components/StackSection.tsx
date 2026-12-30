@@ -1,58 +1,181 @@
 "use client";
 
-import React from "react";
-import { Asterisk } from "lucide-react";
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PORTFOLIO } from "@/data/portfolio";
-import { TechLogo } from "./TechLogo";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const MY_STACK = {
+  FRONTEND: [
+    {
+      name: "JavaScript",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+    },
+    {
+      name: "TypeScript",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+    },
+    {
+      name: "React",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+    },
+    {
+      name: "Tailwind CSS",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+    },
+    {
+      name: "GSAP",
+      icon: "https://cdn.cdnlogo.com/logos/g/59/gsap-greensock.svg",
+    },
+    {
+      name: "Framer Motion",
+      icon: "https://cdn.worldvectorlogo.com/logos/framer-motion.svg",
+    },
+    {
+      name: "Bootstrap",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg",
+    },
+  ],
+  BACKEND: [
+    {
+      name: "Node.js",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+    },
+    {
+      name: "Express.js",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
+    },
+  ],
+  DATABASE: [
+    {
+      name: "MySQL",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
+    },
+    {
+      name: "PostgreSQL",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+    },
+    {
+      name: "MongoDB",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+    },
+    {
+      name: "Prisma",
+      icon: "https://cdn.worldvectorlogo.com/logos/prisma-3.svg",
+    },
+  ],
+  TOOLS: [
+    {
+      name: "Git",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+    },
+    {
+      name: "Docker",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+    },
+    {
+      name: "AWS",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg",
+    },
+  ],
+};
 
 export function StackSection() {
+  const containerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) return;
+
+    const ctx = gsap.context(() => {
+      const slideUpEls = el.querySelectorAll(".slide-up");
+      if (slideUpEls.length > 0) {
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: el,
+              start: "top 80%",
+              end: "bottom 80%",
+              scrub: 0.5,
+            },
+          })
+          .from(slideUpEls, {
+            opacity: 0,
+            y: 40,
+            ease: "none",
+            stagger: 0.4,
+          });
+      }
+
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: el,
+            start: "bottom top",
+            end: "bottom -50%",
+            scrub: 1,
+          },
+        })
+        .to(el, {
+          y: -150,
+          opacity: 0,
+        });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
       id="skills"
-      className="relative bg-[#202020] text-[#f7f7f5] px-6 sm:px-10 py-[120px] min-h-screen flex items-center"
+      ref={containerRef}
+      className="skills-section"
       data-m={PORTFOLIO.commits.skills}
       aria-labelledby="skills-heading"
     >
-      {/* Subtle vertical email along left edge matching screenshot */}
-      <a
-        href={`mailto:${PORTFOLIO.email}`}
-        className="hidden lg:block absolute left-9 bottom-20 text-[11px] tracking-[0.06em] text-white/45 hover:text-[#ff6a13] transition"
-        style={{ writingMode: "vertical-rl" }}
-      >
-        {PORTFOLIO.email}
-      </a>
+      <div className="skills-container">
+        {/* Header */}
+        <div className="skills-header">
+          <span className="skills-icon" aria-hidden="true">
+            ✱
+          </span>
+          <h2 id="skills-heading" className="skills-title">
+            MY STACK
+          </h2>
+        </div>
 
-      <div className="stack-inner">
-        {/* Small asterisk header matching screenshot */}
-        <h2
-          id="skills-heading"
-          className="stack-header flex items-center gap-2.5 text-[12px] font-normal uppercase tracking-[0.14em] text-[#d4d4d0] mb-12"
-          style={{
-            fontFamily: "var(--font-figtree), Figtree, sans-serif",
-            fontSize: "12px",
-          }}
-        >
-          <Asterisk className="w-5 h-5 text-[#d4d4d0]" strokeWidth={2.3} />
-          <span>My Stack</span>
-        </h2>
+        <div className="skills-content">
+          {Object.entries(MY_STACK).map(([category, items]) => (
+            <div className="skills-category-wrapper" key={category}>
+              {/* Category */}
+              <div className="skills-category-name">
+                <p className="slide-up category-text">{category}</p>
+              </div>
 
-        <div id="rows" className="space-y-16">
-          {PORTFOLIO.stack.map((group) => (
-            <div key={group.title} className="stack-row">
-              <h3 className="stack-cat font-anton uppercase text-[#a3a39e] leading-none">
-                {group.title}
-              </h3>
-
-              <ul>
-                {group.items.map((item) => (
-                  <li key={item.name} className="stack-item">
-                    <span className="stack-logo">
-                      <TechLogo name={item.name} accent={group.accent} />
-                    </span>
-                    <span className="text-[#ededeb]">{item.name}</span>
-                  </li>
+              {/* Stack Items */}
+              <div className="skills-items-grid">
+                {items.map((item) => (
+                  <div key={item.name} className="slide-up skill-item">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.icon}
+                      alt={item.name}
+                      width={40}
+                      height={40}
+                      className="skill-icon"
+                      loading="lazy"
+                    />
+                    <span className="skill-name">{item.name}</span>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
           ))}
         </div>
@@ -60,3 +183,5 @@ export function StackSection() {
     </section>
   );
 }
+
+export default StackSection;

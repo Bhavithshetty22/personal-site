@@ -1,44 +1,61 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
 
 /**
  * Persistent chrome matching reference.html:
  * - Fixed right-side minimal nav (desktop) + compact menu button (mobile)
- * - Fixed left-side git commit rail with orange dot tracking scroll
- * - Fixed bottom-left commit message pill
+ * - Fixed left-side git commit rail with orange dot tracking scroll via DOM ref
+ * - Fixed bottom-center commit message pill (only re-renders when section changes)
  */
 export function CommitChrome() {
-  const [dotPercent, setDotPercent] = useState(0);
+  const dotRef = useRef<HTMLElement>(null);
+  const lastMsgRef = useRef(PORTFOLIO.commits.hero);
   const [commitMsg, setCommitMsg] = useState(PORTFOLIO.commits.hero);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-m]")
+    );
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
       const maxScroll = Math.max(
         1,
         document.documentElement.scrollHeight - window.innerHeight
       );
       const p = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      setDotPercent(p * 100);
+      if (dotRef.current) {
+        dotRef.current.style.top = `${p * 100}%`;
+      }
 
-      const sections = Array.from(
-        document.querySelectorAll<HTMLElement>("[data-m]")
-      );
       let current = PORTFOLIO.commits.hero;
-      for (const sec of sections) {
-        if (sec.getBoundingClientRect().top < window.innerHeight / 2) {
-          current = sec.dataset.m || current;
+      const mid = window.innerHeight / 2;
+      for (let i = 0; i < sections.length; i++) {
+        if (sections[i].getBoundingClientRect().top < mid) {
+          current = sections[i].dataset.m || current;
         }
       }
-      setCommitMsg(current);
+      if (current !== lastMsgRef.current) {
+        lastMsgRef.current = current;
+        setCommitMsg(current);
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    update();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
@@ -95,7 +112,7 @@ export function CommitChrome() {
 
       {/* Left-side git history line & moving orange dot */}
       <div className="git-rail" aria-hidden="true">
-        <i className="git-dot" style={{ top: `${dotPercent}%` }} />
+        <i ref={dotRef} className="git-dot" style={{ top: "0%" }} />
       </div>
 
       {/* Bottom-left commit label */}

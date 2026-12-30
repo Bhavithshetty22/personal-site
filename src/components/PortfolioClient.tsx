@@ -11,6 +11,7 @@ import { ProjectsSection } from "./ProjectsSection";
 import { StackSection } from "./StackSection";
 import { ExperienceSection } from "./ExperienceSection";
 import { ContactSection } from "./ContactSection";
+import { SmoothCursor } from "./SmoothCursor";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,7 +22,14 @@ export function PortfolioClient() {
     ).matches;
     if (prefersReduced) return;
 
-    const lenis = new Lenis({ anchors: true });
+    const lenis = new Lenis({
+      duration: 1.25,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.2,
+      anchors: true,
+    });
     lenis.on("scroll", ScrollTrigger.update);
     const raf = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
@@ -98,58 +106,6 @@ export function PortfolioClient() {
         });
       });
 
-      // Stack rows — scroll-scrubbed entrance (smoothly glides both ways)
-      gsap.fromTo(
-        ".stack-header",
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          scrollTrigger: {
-            trigger: "#skills",
-            start: "top 85%",
-            end: "top 60%",
-            scrub: 0.5,
-          },
-        }
-      );
-
-      gsap.utils.toArray<HTMLElement>(".stack-row").forEach((row) => {
-        const cat = row.querySelector(".stack-cat");
-        const items = row.querySelectorAll(".stack-item");
-        if (cat) {
-          gsap.fromTo(
-            cat,
-            { y: 26, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              scrollTrigger: {
-                trigger: row,
-                start: "top 95%",
-                end: "top 76%",
-                scrub: 0.4,
-              },
-            }
-          );
-        }
-        gsap.fromTo(
-          items,
-          { x: 38, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            stagger: 0.06,
-            scrollTrigger: {
-              trigger: row,
-              start: "top 95%",
-              end: "top 72%",
-              scrub: 0.5,
-            },
-          }
-        );
-      });
-
       // Experience monumental editorial reveal (hairlines draw + wordmark slides)
       gsap.fromTo(
         ".exp-rule",
@@ -212,27 +168,6 @@ export function PortfolioClient() {
         }
       );
 
-      // Contact HIRE ME heatmap pixel pop-in
-      gsap.from("#heat i.on", {
-        scale: 0,
-        stagger: { amount: 0.9, from: "random" },
-        ease: "back.out(1.7)",
-        scrollTrigger: {
-          trigger: "#heat",
-          start: "top 88%",
-        },
-      });
-
-      // Contact giant halftone BHAVITH parallax rise
-      gsap.from(".contact-halftone", {
-        yPercent: 32,
-        scrollTrigger: {
-          trigger: "#contact",
-          start: "top bottom",
-          end: "bottom bottom",
-          scrub: 1,
-        },
-      });
     });
 
     // Recalculate trigger offsets after sticky cards settle
@@ -248,6 +183,7 @@ export function PortfolioClient() {
 
   return (
     <>
+      <SmoothCursor />
       <CommitChrome />
       <main>
         <HeroSection />

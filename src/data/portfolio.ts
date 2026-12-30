@@ -14,6 +14,8 @@ export interface ProjectItem {
   description: string;
   color: string;
   image: string;
+  hasImage?: boolean;
+  mobileImage?: string;
   imageAlt: string;
   status: string;
   stack: string[];
@@ -54,16 +56,16 @@ export const PORTFOLIO = {
   timezone: "Asia/Kolkata",
   email: "bhavithshetty2203@gmail.com",
   links: {
-    github: "",
-    linkedin: "",
+    github: "https://github.com/Bhavithshetty22",
+    linkedin: "https://www.linkedin.com/in/bhaviths22",
     resume: "/resume.pdf",
   },
   portrait: {
-    /** Place your black-and-white or color portrait at public/images/portrait.jpg and set exists: true */
-    src: "/images/portrait.jpg",
+    /** Place your black-and-white or color portrait at public/images/portrait.jpeg and set exists: true */
+    src: "/images/portrait.jpeg",
     exists: true,
     alt: "Portrait of Bhavith",
-    placeholderLabel: "portrait.jpg",
+    placeholderLabel: "portrait.jpeg",
   },
   nav: [
     { href: "#about", label: "About" },
@@ -81,80 +83,85 @@ export const PORTFOLIO = {
     contact: "merge: bhavith into your team",
   },
   about: {
-    marquee: "BUILD. SHIP. REPEAT. BUILD. SHIP.",
-    bio: "I build things that feel as good as they look. React and React Native up front, Node and FastAPI behind, AI where it earns its place. I study Computer Engineering at A. P. Shah, University of Mumbai, class of 2027.",
+    marquee: "CREATIVE ENGINEERING  CREATIVE ENGINEERING  CREATIVE ENGINEERING",
+    bio: "Hi, I'm Bhavith, a frontend developer passionate about building creative, responsive, and user-focused web experiences. I turn ideas into intuitive digital solutions with a focus on clean design, performance, and functionality.",
+    cta: "let's build something impactful.",
   },
   projects: [
     {
-      id: "credit-guard",
-      number: "01",
-      category: "Machine learning",
-      title: "Credit Guard",
-      description:
-        "Fraud detection for everyday users. Genetic-algorithm feature selection, F1 about 0.82 in testing.",
-      color: "#233044",
-      image: "/images/credit-guard.jpg",
-      imageAlt: "Credit Guard project screenshot",
-      status: "Testing ~0.82 F1",
-      stack: ["Machine Learning", "Genetic Algorithm", "Python"],
-      highlights: [
-        "Focused on fraud detection built for everyday users.",
-        "Applied genetic-algorithm feature selection to trim noisy inputs.",
-        "Reached about 0.82 F1 score during testing.",
-      ],
-    },
-    {
       id: "vishield",
-      number: "02",
-      category: "Capstone, in progress",
+      number: "01",
+      category: "Final-Year Major Project",
       title: "ViShield",
       description:
-        "Flags suspicious calls in Hindi, English and Hinglish with FastAPI, GPT-4o and Firebase.",
+        "AI-powered voice phishing detection combining audio spoof detection, speech transcription, and risk analysis. AASIST model achieved 0.48% EER on ASVspoof 2019 LA.",
       color: "#173a38",
       image: "/images/vishield.jpg",
       imageAlt: "ViShield project screenshot",
-      status: "In Progress",
-      stack: ["FastAPI", "GPT-4o", "Firebase"],
+      status: "July 2026 – Present",
+      stack: ["Python", "FastAPI", "PyTorch", "Whisper", "AASIST", "SQLite"],
       highlights: [
-        "Multilingual scam-call detection covering Hindi, English, and Hinglish.",
-        "FastAPI backend pipeline integrated with GPT-4o reasoning.",
-        "Firebase powering storage and real-time alert workflows.",
+        "Developing an AI voice phishing detection system combining spoof detection, speech transcription, and risk analysis (Team of 4).",
+        "Trained an AASIST-based audio spoof detection model on 25,380 samples from ASVspoof 2019 Logical Access (LA), achieving 0.48% EER on the dev set.",
+        "Integrating the detection pipeline with Whisper and FastAPI to return structured audio analysis results.",
       ],
     },
     {
-      id: "netra",
-      number: "03",
-      category: "Smart India Hackathon",
-      title: "Netra",
+      id: "fitsense",
+      number: "02",
+      category: "Mini Project",
+      title: "FitSense",
       description:
-        "Links evidence across criminal cases. React, Cytoscape.js and FastAPI, on synthetic data.",
-      color: "#3c3d32",
-      image: "/images/netra.jpg",
-      imageAlt: "Netra project screenshot",
-      status: "SIH Project",
-      stack: ["React", "Cytoscape.js", "FastAPI"],
-      highlights: [
-        "Interactive evidence-linking graph across criminal cases using synthetic data.",
-        "Built the graph visualization experience with React and Cytoscape.js.",
-        "Connected to a FastAPI service for structured case queries.",
-      ],
-    },
-    {
-      id: "fit-sense",
-      number: "04",
-      category: "Mobile app",
-      title: "Fit Sense",
-      description:
-        "Social fitness and fashion, built with React Native and computer vision.",
+        "AI outfit recommendation & social fashion platform powered by Computer Vision, FashionCLIP embeddings, and Generative AI on a full-stack MERN architecture.",
       color: "#47302a",
-      image: "/images/fit-sense.jpg",
-      imageAlt: "Fit Sense project screenshot",
-      status: "Mobile App",
-      stack: ["React Native", "Computer Vision"],
+      image: "/projects/images/Fitsense.jpg",
+      hasImage: true,
+      mobileImage: "/projects/mobile/fitsense.png",
+      imageAlt: "FitSense project screenshot",
+      status: "Sep 2025 – Apr 2026",
+      stack: ["React.js", "Node.js", "MongoDB", "Socket.IO", "FashionCLIP"],
       highlights: [
-        "Combines social fitness and fashion in a mobile-first experience.",
-        "Built with React Native for cross-platform usability.",
-        "Integrates computer vision features into core user flows.",
+        "Designed an AI recommendation engine using Computer Vision, FashionCLIP embeddings, and Generative AI for personalized outfit picks.",
+        "Built a production-style full-stack app with React.js, Node.js, Express.js, and MongoDB with scalable APIs and database models.",
+        "Integrated a social networking module for content sharing, engagement, and AI-assisted fashion discovery.",
+      ],
+    },
+    {
+      id: "askora",
+      number: "03",
+      category: "Mini Project",
+      title: "Askora",
+      description:
+        "Real-time AI interview platform combining Speech-to-Text, Text-to-Speech, and LLM-based question generation for adaptive voice interviews with instant feedback.",
+      color: "#233044",
+      image: "/projects/images/askora.png",
+      hasImage: true,
+      mobileImage: "/projects/mobile/askora.png",
+      imageAlt: "Askora project screenshot",
+      status: "Jun 2025 – Aug 2025",
+      stack: ["MERN", "STT / TTS", "LLM", "Firebase Auth"],
+      highlights: [
+        "Engineered a real-time AI interview system integrating Speech-to-Text (STT), Text-to-Speech (TTS), and LLM-based adaptive questioning.",
+        "Built a full-stack MERN application with Firebase Authentication, scalable backend APIs, and personalized progress tracking.",
+      ],
+    },
+    {
+      id: "vstudy",
+      number: "04",
+      category: "Project",
+      title: "VStudy",
+      description:
+        "Add your short description of VStudy in src/data/portfolio.ts.",
+      color: "#3c3d32",
+      image: "/projects/images/e9792f11-4dbd-410c-b48d-d3a9480a5523.jpg",
+      hasImage: true,
+      mobileImage: "/projects/mobile/vstudy.png",
+      imageAlt: "VStudy project screenshot",
+      status: "Case Study",
+      stack: ["React", "Tailwind CSS"],
+      highlights: [
+        "Replace with key feature or technical highlight for VStudy.",
+        "Add your role, stack, and live/GitHub links in src/data/portfolio.ts.",
       ],
     },
   ] as ProjectItem[],
@@ -206,15 +213,17 @@ export const PORTFOLIO = {
     {
       company: "SocialLords",
       label: "Internship",
-      role: "",
-      period: "",
+      role: "Full Stack Development Intern",
+      period: "May 2026 – July 2026",
       description:
-        "Redesigned the Contact page and fixed its custom field setup.",
+        "Built scalable CMS-driven features, reusable ACF backend modules, and redesigned travel platform booking interfaces.",
       highlights: [
-        "Redesigned the Contact page layout for clearer usability and visual polish.",
-        "Debugged and fixed the custom field setup to ensure reliable submissions.",
+        "Built scalable full-stack features using PHP, JavaScript, MySQL, and WordPress for multiple client websites.",
+        "Architected reusable backend modules with Advanced Custom Fields (ACF) and custom post types, reducing manual content management.",
+        "Improved UI/UX for large travel platforms by redesigning booking interfaces with responsive, performance-focused frontend components.",
+        "Collaborated in Agile workflows using Git/GitHub across staging deployments, bug fixes, and production releases.",
       ],
-      tags: ["Contact Page Redesign", "Custom Fields Fix", "UI Polish"],
+      tags: ["PHP", "JavaScript", "MySQL", "WordPress", "ACF", "Git/GitHub"],
       beforeImage: "/images/sociallords-before.jpg",
       afterImage: "/images/sociallords-after.jpg",
     },

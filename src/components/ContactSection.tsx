@@ -1,36 +1,76 @@
 "use client";
 
-import React, { useMemo } from "react";
-import { ArrowDownToLine, ArrowUp, Github } from "lucide-react";
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ArrowDownToLine, ArrowUp } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
-
-const BITMAP_FONT: Record<string, string> = {
-  H: "101101111101101",
-  I: "111010010010111",
-  R: "110101110101101",
-  E: "111100110100111",
-  M: "101111111101101",
-  " ": "000000000000000",
-};
-
-const HEATMAP_WORD = " HIRE ME";
+import { ParticleWordmark } from "./ParticleWordmark";
+import { GitHubHeatmap } from "./GitHubHeatmap";
 
 export function ContactSection() {
-  const cells = useMemo(() => {
-    const out: boolean[] = [];
-    for (let y = 0; y < 7; y++) {
-      for (let x = 0; x < 29; x++) {
-        const char = BITMAP_FONT[HEATMAP_WORD[Math.floor((x + 3) / 4)] || " "];
-        const cx = (x + 3) % 4;
-        const on =
-          y > 0 &&
-          y < 6 &&
-          cx < 3 &&
-          Boolean(char && char[(y - 1) * 3 + cx] === "1");
-        out.push(on);
-      }
-    }
-    return out;
+  const sectionRef = useRef<HTMLElement>(null);
+  const dotGridRef = useRef<HTMLDivElement>(null);
+  const dotGlowRef = useRef<HTMLDivElement>(null);
+
+  // GSAP animated background dot grid + interactive cursor glow
+  useEffect(() => {
+    const section = sectionRef.current;
+    const dotGrid = dotGridRef.current;
+    const dotGlow = dotGlowRef.current;
+    if (!section || !dotGrid) return;
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) return;
+
+    const ctx = gsap.context(() => {
+      // Subtle ambient drift on the dot grid
+      gsap.to(dotGrid, {
+        backgroundPosition: "40px 20px",
+        duration: 18,
+        repeat: -1,
+        ease: "none",
+      });
+
+      gsap.to(dotGrid, {
+        opacity: 0.78,
+        duration: 3.2,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+    }, sectionRef);
+
+    // Smooth cursor spotlight following pointer over the footer
+    const xTo = dotGlow
+      ? gsap.quickTo(dotGlow, "x", { duration: 0.55, ease: "power3.out" })
+      : null;
+    const yTo = dotGlow
+      ? gsap.quickTo(dotGlow, "y", { duration: 0.55, ease: "power3.out" })
+      : null;
+
+    const onMove = (e: PointerEvent) => {
+      if (!dotGlow || !xTo || !yTo) return;
+      const rect = section.getBoundingClientRect();
+      xTo(e.clientX - rect.left);
+      yTo(e.clientY - rect.top);
+      gsap.to(dotGlow, { opacity: 1, duration: 0.3, overwrite: "auto" });
+    };
+
+    const onLeave = () => {
+      if (!dotGlow) return;
+      gsap.to(dotGlow, { opacity: 0, duration: 0.45, overwrite: "auto" });
+    };
+
+    section.addEventListener("pointermove", onMove, { passive: true });
+    section.addEventListener("pointerleave", onLeave);
+
+    return () => {
+      ctx.revert();
+      section.removeEventListener("pointermove", onMove);
+      section.removeEventListener("pointerleave", onLeave);
+    };
   }, []);
 
   const connectItems = [
@@ -57,15 +97,17 @@ export function ContactSection() {
 
   return (
     <footer
+      ref={sectionRef}
       id="contact"
       className="contact-section relative bg-black text-[#f7f7f5] overflow-hidden border-t border-white/10"
       data-m={PORTFOLIO.commits.contact}
       aria-labelledby="contact-heading"
     >
-      {/* Subtle left-half dot grid matching uploaded footer screenshot */}
-      <div className="contact-dot-grid" aria-hidden="true" />
+      {/* Animated dot grid background + smooth cursor glow */}
+      <div ref={dotGridRef} className="contact-dot-grid" aria-hidden="true" />
+      <div ref={dotGlowRef} className="contact-dot-glow" aria-hidden="true" />
 
-      <div className="relative z-10 max-w-[1380px] mx-auto px-[5vw] pt-20 pb-12">
+      <div className="relative z-10 max-w-[1380px] mx-auto px-[5vw] pt-20 pb-10">
         {/* Top 2-column grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-start">
           {/* Left column */}
@@ -113,7 +155,7 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Right column: Links + HIRE ME heatmap */}
+          {/* Right column: Links + Interactive HIRE ME heatmap */}
           <div className="lg:col-span-6 space-y-12">
             <div className="grid grid-cols-2 gap-8">
               <div className="space-y-4">
@@ -171,29 +213,11 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* GitHub-style pixel heatmap spelling HIRE ME */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between gap-2 text-xs text-white/75">
-                <span className="inline-flex items-center gap-2 font-semibold">
-                  <Github className="w-4 h-4" />
-                  <span>GitHub</span>
-                </span>
-                <span className="text-[11px] text-white/45 font-mono">
-                  HIRE ME
-                </span>
-              </div>
-
-              <div
-                id="heat"
-                className="contact-heat"
-                role="img"
-                aria-label="Pixel heatmap spelling HIRE ME"
-              >
-                {cells.map((on, idx) => (
-                  <i key={idx} className={on ? "on" : undefined} />
-                ))}
-              </div>
-            </div>
+            {/* Real live GitHub contribution heatmap (no months, click any box -> GitHub) */}
+            <GitHubHeatmap
+              username="Bhavithshetty22"
+              profileUrl={PORTFOLIO.links.github}
+            />
           </div>
         </div>
 
@@ -210,9 +234,9 @@ export function ContactSection() {
         </div>
       </div>
 
-      {/* Giant halftone BHAVITH wordmark */}
-      <div className="contact-halftone" aria-hidden="true">
-        {PORTFOLIO.name}
+      {/* Interactive scattering particle BHAVITH wordmark */}
+      <div className="relative z-10">
+        <ParticleWordmark text={PORTFOLIO.name} />
       </div>
     </footer>
   );
