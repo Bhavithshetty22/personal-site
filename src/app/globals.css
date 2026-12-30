@@ -1,0 +1,553 @@
+@import "tailwindcss";
+
+:root {
+  --o: #ff6a13;
+  --bg: #000000;
+  --fg: #f7f7f5;
+  --stack-bg: #202020;
+  --contact-bg: #fbfbf8;
+  --contact-fg: #151515;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--bg);
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-figtree), "Figtree", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-anton), "Anton", sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 1.02;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--o);
+    outline-offset: 3px;
+  }
+}
+
+.font-anton {
+  font-family: var(--font-anton), "Anton", sans-serif;
+}
+
+.font-figtree {
+  font-family: var(--font-figtree), "Figtree", sans-serif;
+}
+
+/* Fixed right-side minimal nav matching uploaded hero screenshot */
+.commit-nav {
+  position: fixed;
+  z-index: 40;
+  right: 22px;
+  top: calc(18px + env(safe-area-inset-top, 0px));
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  line-height: 1.9;
+  mix-blend-mode: difference;
+  color: #fff;
+}
+
+.commit-nav a {
+  transition: color 180ms ease;
+}
+
+.commit-nav a:hover {
+  color: var(--o);
+}
+
+/* Fixed left-side git history line & moving orange dot */
+.git-rail {
+  position: fixed;
+  z-index: 40;
+  left: 14px;
+  top: 20vh;
+  height: 60vh;
+  width: 2px;
+  background: rgba(136, 136, 136, 0.28);
+  pointer-events: none;
+}
+
+.git-dot {
+  position: absolute;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--o);
+  top: 0;
+  will-change: top;
+}
+
+/* Fixed bottom-center commit message pill (clear of Location & IST clock) */
+.commit-pill {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--o);
+  pointer-events: none;
+}
+
+/* Hero top-left monogram */
+.hero-monogram {
+  position: absolute;
+  z-index: 20;
+  top: 18px;
+  left: 24px;
+  font-family: var(--font-anton), "Anton", sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+/* Hero portrait frame matching uploaded hero screenshot */
+.hero-photo {
+  position: absolute;
+  inset: 7.5vh 8.5vw 8vh;
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #4a4a4a, #1d1d1d);
+  display: grid;
+  place-items: center;
+  will-change: transform, clip-path;
+}
+
+.hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: grayscale(1) contrast(1.08) brightness(0.9);
+}
+
+.hero-photo-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to left, rgba(0, 0, 0, 0.65) 0%, transparent 32%),
+    radial-gradient(
+      ellipse 72% 72% at 50% 42%,
+      transparent 35%,
+      rgba(0, 0, 0, 0.55) 100%
+    );
+  pointer-events: none;
+}
+
+.hero-title {
+  position: absolute;
+  z-index: 10;
+  left: 3.4vw;
+  top: 51%;
+  transform: translateY(-48%);
+  font-size: clamp(5rem, 15vw, 14rem);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  pointer-events: none;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #f7f7f5;
+  text-shadow: 0 8px 36px rgba(0, 0, 0, 0.5);
+  will-change: transform;
+}
+
+.hero-title span {
+  display: inline-block;
+}
+
+.hero-right {
+  position: absolute;
+  z-index: 10;
+  right: 2.5vw;
+  top: 32%;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75);
+}
+
+.hero-foot {
+  position: absolute;
+  z-index: 10;
+  bottom: 16px;
+  right: 24px;
+  left: 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.hero-clock-box {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* About giant horizontal background text */
+.about-big {
+  position: absolute;
+  white-space: nowrap;
+  font-family: var(--font-anton), "Anton", sans-serif;
+  font-size: 28vw;
+  line-height: 1;
+  color: #1b1b1d;
+  left: 0;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.about-bio {
+  position: relative;
+  z-index: 2;
+  max-width: 24em;
+  text-align: center;
+  font-size: clamp(1.3rem, 2.7vw, 2.4rem);
+  line-height: 1.4;
+  padding: 0 6vw;
+}
+
+/* Moody editorial stacked project cards matching the uploaded screenshot */
+.project-card {
+  position: sticky;
+  top: calc(36px + var(--i) * 44px);
+  height: calc(100vh - 120px);
+  min-height: 520px;
+  max-height: 760px;
+  margin-bottom: 12vh;
+  border-radius: 18px;
+  color: #f7f7f5;
+  background: var(--c);
+  padding: 0 36px 28px;
+  display: grid;
+  grid-template: auto 1fr / 0.85fr 1.35fr;
+  column-gap: 32px;
+  transform-origin: top center;
+  box-shadow: 0 -18px 42px rgba(0, 0, 0, 0.52);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  will-change: transform;
+}
+
+.project-card header {
+  grid-column: 1 / -1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 13px 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.project-card-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 36px 0 8px;
+}
+
+.project-card-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 24px;
+  min-height: 0;
+}
+
+/* Stack section matching uploaded screenshot (tightly centered, strict left axis) */
+.stack-inner {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.stack-row {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px 48px;
+  align-items: start;
+}
+
+.stack-cat {
+  font-size: clamp(2.1rem, 3.5vw, 3rem);
+  letter-spacing: 0.01em;
+}
+
+.stack-row ul {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 28px 44px;
+  list-style: none;
+  padding: 0;
+  align-items: center;
+}
+
+.stack-row li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: 400;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.stack-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.stack-logo svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* Experience — balanced editorial + visual Before/After showcase */
+.exp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-bottom: 18px;
+}
+
+.exp-rule {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.18);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.exp-showcase {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 48px 56px;
+  padding: 56px 0;
+  align-items: center;
+}
+
+.exp-monument {
+  font-family: var(--font-anton), "Anton", sans-serif;
+  font-size: clamp(3.4rem, 7vw, 6.2rem);
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: #f7f7f5;
+  will-change: transform, opacity;
+}
+
+.exp-diff-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.exp-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(255, 106, 19, 0.15);
+  color: var(--o);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.exp-visual {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0d0d0e;
+  padding: 24px;
+}
+
+@media (max-width: 900px) {
+  .exp-showcase {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 40px 0;
+  }
+
+  .exp-visual {
+    padding: 18px;
+  }
+}
+
+/* Contact dark dot-grid footer, HIRE ME heatmap & giant halftone BHAVITH */
+.contact-dot-grid {
+  position: absolute;
+  inset: 0;
+  width: 58%;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.2px);
+  background-size: 20px 20px;
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.9), transparent);
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.9), transparent);
+}
+
+.contact-heat {
+  display: grid;
+  grid-template-columns: repeat(29, 1fr);
+  gap: 3px;
+  max-width: 680px;
+}
+
+.contact-heat i {
+  display: block;
+  aspect-ratio: 1;
+  background: #1a1a1a;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.contact-heat i.on {
+  background: var(--o);
+  border-color: transparent;
+}
+
+.contact-halftone {
+  font-family: var(--font-anton), "Anton", sans-serif;
+  font-size: clamp(5.5rem, 23.5vw, 24rem);
+  line-height: 0.86;
+  text-align: center;
+  letter-spacing: -0.01em;
+  user-select: none;
+  pointer-events: none;
+  padding-top: 10px;
+  margin-bottom: -0.06em;
+  color: transparent;
+  background-image: radial-gradient(circle, #f7f7f5 44%, transparent 52%);
+  background-size: 7px 7px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  will-change: transform;
+}
+
+@media (max-width: 760px) {
+  .commit-nav,
+  .git-rail {
+    display: none;
+  }
+
+  .hero-photo {
+    inset: 9vh 5vw 11vh;
+  }
+
+  .hero-right {
+    top: 12vh;
+    right: 6vw;
+  }
+
+  .hero-title {
+    top: auto;
+    transform: none;
+    bottom: 17vh;
+    left: 4vw;
+    font-size: clamp(4.2rem, 22vw, 8rem);
+  }
+
+  .hero-foot {
+    bottom: 58px;
+    left: 16px;
+    right: 16px;
+  }
+
+  .commit-pill {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    font-size: 11px;
+    padding: 5px 12px;
+  }
+
+  .project-card {
+    grid-template: auto auto 1fr / 1fr;
+    top: calc(16px + var(--i) * 40px);
+    height: auto;
+    min-height: 540px;
+    max-height: none;
+    padding: 0 20px 24px;
+  }
+
+  .project-card-left {
+    padding: 20px 0 12px;
+    gap: 16px;
+  }
+
+  .project-card-right {
+    padding-top: 8px;
+  }
+
+  .stack-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .stack-row ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+  }
+
+  .stack-row li {
+    font-size: 1.02rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
