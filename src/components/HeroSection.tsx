@@ -59,8 +59,8 @@ export function HeroSection() {
           text={PORTFOLIO.name}
           align="left"
           fontSizeRatio={0.27}
-          minFontSize={96}
-          maxFontSize={225}
+          minFontSize={86}
+          maxFontSize={190}
           dotGap={6}
           className="w-full select-none"
         />
