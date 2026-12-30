@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
+import { ParticleWordmark } from "./ParticleWordmark";
 
 export function HeroSection() {
   const [timeParts, setTimeParts] = useState<[string, string, string]>([
@@ -28,8 +29,6 @@ export function HeroSection() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const letters = PORTFOLIO.name.split("");
-
   return (
     <section
       id="top"
@@ -53,14 +52,19 @@ export function HeroSection() {
         <div className="hero-photo-vignette" aria-hidden="true" />
       </div>
 
-      {/* Giant condensed name overlapping the left edge of the portrait frame */}
-      <h1 className="hero-title" aria-label={PORTFOLIO.name}>
-        {letters.map((char, idx) => (
-          <span key={idx} aria-hidden="true">
-            {char}
-          </span>
-        ))}
-      </h1>
+      {/* Semantic H1 for screen readers & SEO + Interactive halftone particle BHAVITH */}
+      <h1 className="sr-only">{PORTFOLIO.name}</h1>
+      <div className="hero-title">
+        <ParticleWordmark
+          text={PORTFOLIO.name}
+          align="left"
+          fontSizeRatio={0.34}
+          minFontSize={110}
+          maxFontSize={270}
+          dotGap={6}
+          className="w-full select-none"
+        />
+      </div>
 
       {/* Right-aligned role stack & "Discuss a project" button */}
       <div className="hero-right">

@@ -13,6 +13,12 @@ interface Dot {
 
 interface ParticleWordmarkProps {
   text: string;
+  align?: "center" | "left";
+  fontSizeRatio?: number;
+  minFontSize?: number;
+  maxFontSize?: number;
+  dotGap?: number;
+  className?: string;
 }
 
 /**
@@ -20,7 +26,15 @@ interface ParticleWordmarkProps {
  * dots smoothly part to form a clean circular cavity around the cursor,
  * bunching along the rim with an orange-to-peach-to-white thermal gradient.
  */
-export function ParticleWordmark({ text }: ParticleWordmarkProps) {
+export function ParticleWordmark({
+  text,
+  align = "center",
+  fontSizeRatio = 0.235,
+  minFontSize = 88,
+  maxFontSize = 360,
+  dotGap,
+  className = "w-full overflow-hidden pt-2 -mb-[0.04em] select-none",
+}: ParticleWordmarkProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -48,7 +62,10 @@ export function ParticleWordmark({ text }: ParticleWordmarkProps) {
     const buildDots = () => {
       const rect = wrapper.getBoundingClientRect();
       width = Math.max(1, Math.round(rect.width));
-      const fontSize = Math.min(Math.max(width * 0.235, 88), 360);
+      const fontSize = Math.min(
+        Math.max(width * fontSizeRatio, minFontSize),
+        maxFontSize
+      );
       height = Math.round(fontSize * 0.94);
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -66,13 +83,13 @@ export function ParticleWordmark({ text }: ParticleWordmarkProps) {
 
       octx.clearRect(0, 0, width, height);
       octx.fillStyle = "#ffffff";
-      octx.textAlign = "center";
+      octx.textAlign = align;
       octx.textBaseline = "middle";
       octx.font = `400 ${fontSize}px "Anton", sans-serif`;
-      octx.fillText(text, width / 2, height * 0.54);
+      octx.fillText(text, align === "left" ? 6 : width / 2, height * 0.54);
 
       const img = octx.getImageData(0, 0, width, height).data;
-      gap = width < 640 ? 5 : 6;
+      gap = dotGap ?? (width < 640 ? 5 : 6);
       const maxRadius = gap * 0.41;
       const next: Dot[] = [];
 
@@ -210,6 +227,7 @@ export function ParticleWordmark({ text }: ParticleWordmarkProps) {
 
     const start = async () => {
       try {
+        await document.fonts.load('400 200px "Anton"');
         await document.fonts.ready;
       } catch {
         // Proceed immediately if Font Loading API is unavailable
@@ -264,12 +282,12 @@ export function ParticleWordmark({ text }: ParticleWordmarkProps) {
       canvas.removeEventListener("pointercancel", onLeave);
       window.removeEventListener("resize", onResize);
     };
-  }, [text]);
+  }, [text, align, fontSizeRatio, minFontSize, maxFontSize, dotGap]);
 
   return (
     <div
       ref={wrapperRef}
-      className="w-full overflow-hidden pt-2 -mb-[0.04em] select-none"
+      className={className}
       aria-label={text}
       role="img"
     >

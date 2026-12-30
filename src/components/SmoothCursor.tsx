@@ -84,9 +84,9 @@ const DefaultCursorSVG: FC = () => {
 export function SmoothCursor({
   cursor = <DefaultCursorSVG />,
   springConfig = {
-    damping: 45,
-    stiffness: 400,
-    mass: 1,
+    damping: 65,
+    stiffness: 1800,
+    mass: 0.25,
     restDelta: 0.001,
   },
 }: SmoothCursorProps) {
@@ -156,25 +156,15 @@ export function SmoothCursor({
     const handleLeave = () => setVisible(false);
     const handleEnter = () => setVisible(true);
 
-    let rafId = 0;
-    const throttledMouseMove = (e: MouseEvent) => {
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        smoothMouseMove(e);
-        rafId = 0;
-      });
-    };
-
-    window.addEventListener("mousemove", throttledMouseMove, { passive: true });
+    window.addEventListener("mousemove", smoothMouseMove, { passive: true });
     document.addEventListener("mouseleave", handleLeave);
     document.addEventListener("mouseenter", handleEnter);
 
     return () => {
-      window.removeEventListener("mousemove", throttledMouseMove);
+      window.removeEventListener("mousemove", smoothMouseMove);
       document.removeEventListener("mouseleave", handleLeave);
       document.removeEventListener("mouseenter", handleEnter);
       document.documentElement.classList.remove("has-smooth-cursor");
-      if (rafId) cancelAnimationFrame(rafId);
       if (scaleTimeoutRef.current !== null) {
         window.clearTimeout(scaleTimeoutRef.current);
       }

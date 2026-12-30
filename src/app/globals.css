@@ -186,15 +186,10 @@ html.has-smooth-cursor * {
   z-index: 10;
   left: 3.4vw;
   top: 51%;
+  width: min(62vw, 860px);
   transform: translateY(-48%);
-  font-size: clamp(5rem, 15vw, 14rem);
-  line-height: 0.88;
-  letter-spacing: -0.02em;
-  pointer-events: none;
-  overflow: hidden;
-  white-space: nowrap;
-  color: #f7f7f5;
-  text-shadow: 0 8px 36px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+  overflow: visible;
   will-change: transform;
 }
 
@@ -617,7 +612,7 @@ html.has-smooth-cursor * {
     transform: none;
     bottom: 17vh;
     left: 4vw;
-    font-size: clamp(4.2rem, 22vw, 8rem);
+    width: 92vw;
   }
 
   .hero-foot {

@@ -48,10 +48,10 @@ export function PortfolioClient() {
       });
 
       // Hero entrance animations matching reference.html
-      gsap.from(".hero-title span", {
-        yPercent: 110,
-        stagger: 0.07,
-        duration: 1.1,
+      gsap.from(".hero-title", {
+        yPercent: 24,
+        opacity: 0,
+        duration: 1.0,
         ease: "power4.out",
       });
 
