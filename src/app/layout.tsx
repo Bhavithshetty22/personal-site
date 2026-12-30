@@ -1,21 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Figtree } from "next/font/google";
 import { PORTFOLIO } from "@/data/portfolio";
 import "./globals.css";
-
-const anton = Anton({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-anton",
-  display: "swap",
-});
-
-const figtree = Figtree({
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  variable: "--font-figtree",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: PORTFOLIO.pageTitle,
@@ -35,7 +20,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${anton.variable} ${figtree.variable}`}>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body>
         <a
           href="#about"

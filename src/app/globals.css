@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  --font-anton: "Anton", sans-serif;
+  --font-figtree: "Figtree", sans-serif;
   --o: #ff6a13;
   --bg: #000000;
   --fg: #f7f7f5;
