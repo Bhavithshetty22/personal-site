@@ -7,7 +7,12 @@ import { PORTFOLIO } from "@/data/portfolio";
 import { ParticleWordmark } from "./ParticleWordmark";
 import { GitHubHeatmap } from "./GitHubHeatmap";
 
-export function ContactSection() {
+interface ContactSectionProps {
+  /** Prefix added to section hash links (e.g. "/" when rendered on /work/[slug]) */
+  homePrefix?: string;
+}
+
+export function ContactSection({ homePrefix = "" }: ContactSectionProps = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const dotGridRef = useRef<HTMLDivElement>(null);
   const dotGlowRef = useRef<HTMLDivElement>(null);
@@ -25,17 +30,20 @@ export function ContactSection() {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // Subtle ambient drift on the dot grid
+      // Pure GPU compositor transform drift (zero repaint cost vs backgroundPosition)
       gsap.to(dotGrid, {
-        backgroundPosition: "40px 20px",
-        duration: 18,
+        x: 20,
+        y: 10,
+        duration: 12,
         repeat: -1,
-        ease: "none",
+        yoyo: true,
+        ease: "sine.inOut",
+        force3D: true,
       });
 
       gsap.to(dotGrid, {
         opacity: 0.78,
-        duration: 3.2,
+        duration: 3.4,
         repeat: -1,
         yoyo: true,
         ease: "sine.inOut",
@@ -166,7 +174,7 @@ export function ContactSection() {
                   {PORTFOLIO.nav.map((item) => (
                     <li key={item.href}>
                       <a
-                        href={item.href}
+                        href={`${homePrefix}${item.href}`}
                         className="text-white/85 hover:text-[#ff6a13] transition-colors"
                       >
                         {item.label}

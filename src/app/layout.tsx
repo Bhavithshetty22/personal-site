@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { PORTFOLIO } from "@/data/portfolio";
+import { TransitionProvider } from "@/components/CommitTransition";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -40,7 +41,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        {children}
+        <TransitionProvider>{children}</TransitionProvider>
       </body>
     </html>
   );

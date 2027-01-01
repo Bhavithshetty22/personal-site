@@ -1,34 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
 import { ParticleWordmark } from "./ParticleWordmark";
 
 export function HeroSection() {
-  const [timeParts, setTimeParts] = useState<[string, string, string]>([
-    "--",
-    "--",
-    "--",
-  ]);
-
-  useEffect(() => {
-    const updateClock = () => {
-      const formatted = new Date().toLocaleTimeString("en-IN", {
-        timeZone: PORTFOLIO.timezone,
-        hour12: false,
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-      });
-      const [h = "--", m = "--", s = "--"] = formatted.split(":");
-      setTimeParts([h, m, s]);
-    };
-    updateClock();
-    const timer = window.setInterval(updateClock, 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-
   return (
     <section
       id="top"
@@ -59,8 +36,8 @@ export function HeroSection() {
           text={PORTFOLIO.name}
           align="left"
           fontSizeRatio={0.27}
-          minFontSize={86}
-          maxFontSize={190}
+          minFontSize={96}
+          maxFontSize={225}
           dotGap={6}
           className="w-full select-none"
         />
@@ -95,7 +72,7 @@ export function HeroSection() {
         </a>
       </div>
 
-      {/* Bottom corners: Location left + boxed IST clock right */}
+      {/* Bottom corner: Location */}
       <div className="hero-foot">
         <div className="flex flex-col gap-0.5">
           <span className="text-[10px] uppercase tracking-[0.2em] text-white/45">
@@ -104,18 +81,6 @@ export function HeroSection() {
           <span className="text-xs font-semibold uppercase tracking-wide text-white">
             Based in {PORTFOLIO.location}
           </span>
-        </div>
-
-        <div className="flex flex-col items-end gap-1">
-          <span className="text-[10px] uppercase tracking-[0.2em] text-white/45">
-            Current time
-          </span>
-          <div className="flex items-center gap-1 tabular-nums text-xs font-semibold text-white">
-            <span className="hero-clock-box">{timeParts[0]}</span>
-            <span className="hero-clock-box">{timeParts[1]}</span>
-            <span className="hero-clock-box">{timeParts[2]}</span>
-            <span className="ml-1 text-[10px] text-white/55">IST</span>
-          </div>
         </div>
       </div>
     </section>

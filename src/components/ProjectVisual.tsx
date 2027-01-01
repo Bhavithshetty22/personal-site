@@ -64,15 +64,15 @@ export function ProjectVisual({ project, compact = false }: ProjectVisualProps) 
                 {project.id === "vishield" && (
                   <div className="space-y-2.5 text-center">
                     <p className="text-[clamp(1rem,2vw,1.45rem)] font-semibold leading-tight tracking-tight">
-                      AI Voice Phishing Detection
+                      Voice Phishing Risk Engine
                     </p>
                     <div className="flex items-center justify-center gap-2 text-[10px] font-semibold">
-                      <span className="px-2.5 py-1 rounded-full bg-[#173a38] text-white">AASIST • 0.48% EER</span>
-                      <span className="px-2.5 py-1 rounded-full border border-black/25">Whisper</span>
-                      <span className="px-2.5 py-1 rounded-full border border-black/25">FastAPI</span>
+                      <span className="px-2.5 py-1 rounded-full bg-[#173a38] text-white">Safe</span>
+                      <span className="px-2.5 py-1 rounded-full border border-black/25">Suspicious</span>
+                      <span className="px-2.5 py-1 rounded-full bg-[#ff6a13] text-black">High Risk</span>
                     </div>
                     <p className="text-[9px] uppercase tracking-[0.18em] text-black/55">
-                      ASVspoof 2019 LA • 25,380 Samples
+                      Whisper • TF-IDF + LR • Rule Fusion
                     </p>
                   </div>
                 )}

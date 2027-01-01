@@ -12,6 +12,7 @@ export interface ProjectItem {
   category: string;
   title: string;
   description: string;
+  tagline: string;
   color: string;
   image: string;
   hasImage?: boolean;
@@ -20,6 +21,12 @@ export interface ProjectItem {
   status: string;
   stack: string[];
   highlights: string[];
+  whatItIs: string[];
+  howIBuiltIt: string[];
+  /** Single tall full-page screenshot sliced into 3 side-by-side panels (top / middle / bottom) */
+  fullPageImage?: string;
+  gallery?: string[];
+  galleryCaption?: string;
   liveUrl?: string;
   githubUrl?: string;
 }
@@ -68,11 +75,11 @@ export const PORTFOLIO = {
     placeholderLabel: "portrait.jpeg",
   },
   nav: [
-    { href: "#about", label: "About" },
-    { href: "#work", label: "Work" },
-    { href: "#skills", label: "Skills" },
-    { href: "#exp", label: "Experience" },
-    { href: "#contact", label: "Contact" },
+    { href: "/about", label: "About" },
+    { href: "/work", label: "Work" },
+    { href: "/skills", label: "Skills" },
+    { href: "/experience", label: "Experience" },
+    { href: "/#contact", label: "Contact" },
   ],
   commits: {
     hero: "git init bhavith",
@@ -91,78 +98,165 @@ export const PORTFOLIO = {
     {
       id: "vishield",
       number: "01",
-      category: "Final-Year Major Project",
+      category: "Cybersecurity & AI Major Project",
       title: "ViShield",
       description:
-        "AI-powered voice phishing detection combining audio spoof detection, speech transcription, and risk analysis. AASIST model achieved 0.48% EER on ASVspoof 2019 LA.",
+        "AI-powered real-time voice phishing detection combining Whisper transcription, rule-based heuristics, and TF-IDF + Logistic Regression through weighted risk fusion.",
+      tagline: "Real-Time Voice Phishing Detection",
       color: "#173a38",
       image: "/images/vishield.jpg",
       imageAlt: "ViShield project screenshot",
       status: "July 2026 – Present",
-      stack: ["Python", "FastAPI", "PyTorch", "Whisper", "AASIST", "SQLite"],
-      highlights: [
-        "Developing an AI voice phishing detection system combining spoof detection, speech transcription, and risk analysis (Team of 4).",
-        "Trained an AASIST-based audio spoof detection model on 25,380 samples from ASVspoof 2019 Logical Access (LA), achieving 0.48% EER on the dev set.",
-        "Integrating the detection pipeline with Whisper and FastAPI to return structured audio analysis results.",
+      stack: [
+        "Python",
+        "FastAPI",
+        "OpenAI Whisper",
+        "Scikit-learn",
+        "Streamlit",
+        "SQLite",
+        "Docker",
+        "AWS",
       ],
+      highlights: [
+        "Accepts WAV, MP3, and M4A audio uploads, manual transcripts, and consent-based browser recording across Hindi, English, and Hinglish.",
+        "Hybrid weighted-fusion engine combines rule-based phishing pattern checks with a TF-IDF + Logistic Regression classifier.",
+        "Classifies conversations into Safe, Suspicious, and High Risk with explainable risk indicators, flagged transcript excerpts, and recommended actions.",
+        "Privacy-conscious processing redacts sensitive details and minimizes retention of raw audio and transcripts.",
+      ],
+      whatItIs: [
+        "ViShield is an AI-powered cybersecurity solution built to detect voice phishing (vishing) attacks by analyzing voice conversations and surfacing suspicious communication patterns.",
+        "Users can upload audio recordings (WAV, MP3, M4A), enter transcripts manually, or use consent-based browser recording. Designed for Hindi, English, and Hinglish calls, it outputs Safe, Suspicious, or High Risk verdicts alongside explainable indicators, flagged excerpts, and recommended next actions.",
+        "Privacy is treated as a first-class constraint: sensitive information is redacted during processing, with safeguards preventing unnecessary storage of raw audio and transcripts.",
+      ],
+      howIBuiltIt: [
+        "The implemented backend runs on Python and FastAPI, using OpenAI Whisper for speech-to-text transcription. A rule-based phishing detection engine runs alongside a Scikit-learn TF-IDF and Logistic Regression classifier, combined via weighted fusion into a three-tier risk score.",
+        "Results and detection history are persisted in SQLite and surfaced through a Streamlit analysis dashboard. A dedicated React / React Native application interface is planned as the next integration phase.",
+        "Deployment and infrastructure tooling spans Docker, AWS EC2, Amazon ECR, Terraform, GitHub Actions, and CloudWatch for reproducible builds, CI/CD, and monitoring.",
+      ],
+      galleryCaption: "Screenshots coming soon — add images to public/projects/images/.",
     },
     {
       id: "fitsense",
       number: "02",
-      category: "Mini Project",
+      category: "Full-Stack AI Mobile App",
       title: "FitSense",
       description:
-        "AI outfit recommendation & social fashion platform powered by Computer Vision, FashionCLIP embeddings, and Generative AI on a full-stack MERN architecture.",
+        "Hybrid multimodal AI outfit recommendation system combining CLIP visual embeddings, Gemini intent understanding, and Supabase pgvector similarity search.",
+      tagline: "Hybrid Multimodal Outfit Recommender",
       color: "#47302a",
       image: "/projects/images/Fitsense.jpg",
       hasImage: true,
       mobileImage: "/projects/mobile/fitsense.png",
       imageAlt: "FitSense project screenshot",
       status: "Sep 2025 – Apr 2026",
-      stack: ["React.js", "Node.js", "MongoDB", "Socket.IO", "FashionCLIP"],
-      highlights: [
-        "Designed an AI recommendation engine using Computer Vision, FashionCLIP embeddings, and Generative AI for personalized outfit picks.",
-        "Built a production-style full-stack app with React.js, Node.js, Express.js, and MongoDB with scalable APIs and database models.",
-        "Integrated a social networking module for content sharing, engagement, and AI-assisted fashion discovery.",
+      stack: [
+        "Expo / React Native",
+        "Express",
+        "FastAPI",
+        "CLIP ViT-B/32",
+        "Gemini",
+        "Supabase pgvector",
+        "Cloudinary",
       ],
+      highlights: [
+        "Hybrid multimodal pipeline pairing CLIP ViT-B/32 embeddings with Gemini attribute extraction and query expansion.",
+        "Express API gateway auto-starts and proxies requests to the FastAPI model server while serving wardrobe items from Supabase.",
+        "Supabase Postgres + pgvector with HNSW indexes powers fast cosine similarity search across wardrobe_items and outfit_vectors.",
+        "Heuristic re-ranker assembles coherent outfits across top, bottom, shoes, outerwear, and accessory buckets with fallback paths.",
+      ],
+      whatItIs: [
+        "FitSense is a hybrid multimodal AI outfit recommendation app built as a full-stack system combining visual embeddings, LLM-based intent understanding, and vector similarity search.",
+        "Users can upload wardrobe items (which go through detection, segmentation, embedding, and attribute extraction) and request outfit recommendations using a text prompt, an optional reference image, or both.",
+        "Instead of relying on a single classifier, the system fuses semantic intent from Gemini with visual similarity from CLIP so prompt-only and image-only queries both remain reliable.",
+      ],
+      howIBuiltIt: [
+        "The frontend is built with Expo / React Native and talks to an Express API gateway (Node.js) that auto-starts the FastAPI Python model server, proxies AI endpoints like /api/profile/upload-wardrobe and /api/recommend-outfit, and reads stored wardrobe items from Supabase.",
+        "Inside the Python backend, CLIP ViT-B/32 (laion2b_s34b_b79k) encodes clothing images and prompts into visual, text, and combined embeddings, while Gemini expands user intent into structured attributes (color, fit, material, occasion). Media assets are hosted on Cloudinary.",
+        "Vectors are stored in Supabase Postgres with pgvector and HNSW indexes across wardrobe_items and outfit_vectors for fast nearest-neighbor cosine search. When image attribute extraction is weak, the pipeline falls back to nearest-vector-neighbor inference before a heuristic re-ranker enforces category bucket compatibility to assemble the final outfit.",
+      ],
+      fullPageImage: "/projects/long/fitsense.png",
+      galleryCaption: "The full page, from header to footer.",
     },
     {
       id: "askora",
       number: "03",
-      category: "Mini Project",
+      category: "AI Interview SaaS Platform",
       title: "Askora",
       description:
-        "Real-time AI interview platform combining Speech-to-Text, Text-to-Speech, and LLM-based question generation for adaptive voice interviews with instant feedback.",
-      color: "#233044",
+        "AI-powered, community-driven interview preparation platform with an interactive LLM voice interviewer, custom mock interviews, and personalized progress analytics.",
+      tagline: "AI-Powered Interview Prep Platform",
+      color: "#241936",
       image: "/projects/images/askora.png",
       hasImage: true,
       mobileImage: "/projects/mobile/askora.png",
       imageAlt: "Askora project screenshot",
       status: "Jun 2025 – Aug 2025",
-      stack: ["MERN", "STT / TTS", "LLM", "Firebase Auth"],
-      highlights: [
-        "Engineered a real-time AI interview system integrating Speech-to-Text (STT), Text-to-Speech (TTS), and LLM-based adaptive questioning.",
-        "Built a full-stack MERN application with Firebase Authentication, scalable backend APIs, and personalized progress tracking.",
+      stack: [
+        "React.js",
+        "Next.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Firebase Auth",
+        "LLM APIs",
+        "Web Speech API",
       ],
+      highlights: [
+        "AI voice interviewer using LLMs, Speech-to-Text (STT), and Text-to-Speech (TTS) for interactive mock interviews.",
+        "Custom interview creation, session management, and interview history with personalized dashboards.",
+        "Profile analytics featuring visual progress indicators and activity heatmaps to track preparation consistency.",
+        "Community-driven workflows backed by Firebase Authentication and a scalable MERN/Next.js architecture.",
+      ],
+      whatItIs: [
+        "ASKORA is an AI-powered, community-driven interview preparation platform designed to help students and job seekers practice and sharpen their interview skills through interactive mock interviews.",
+        "Users can explore and create custom interviews, organize interview sessions, review interview history, and monitor their preparation through personalized dashboards featuring visual progress indicators and activity heatmaps.",
+        "At its core is an AI voice interviewer that turns static question banks into realistic conversational practice using Speech-to-Text and Text-to-Speech.",
+      ],
+      howIBuiltIt: [
+        "The application is architected with React.js, Next.js, Node.js, Express.js, and MongoDB, using Firebase Authentication to manage secure user accounts and session state across interview workflows.",
+        "Voice-based interaction combines the Web Speech API, Speech-to-Text (STT), and Text-to-Speech (TTS) with LLM APIs to generate relevant, adaptive interview questions and run interactive voice sessions.",
+        "The frontend pairs a sleek purple-and-black SaaS interface with personalized learning analytics, giving users clear visibility into completed sessions, history, and consistency over time.",
+      ],
+      fullPageImage: "/projects/long/askora1.png",
+      galleryCaption: "The full page, from header to footer.",
     },
     {
       id: "vstudy",
       number: "04",
-      category: "Project",
+      category: "Full-Stack Productivity Platform",
       title: "VStudy",
       description:
-        "Add your short description of VStudy in src/data/portfolio.ts.",
+        "Full-stack study productivity and analytics web application combining organized workflows, REST API integration, PostgreSQL storage, and activity tracking.",
+      tagline: "Full-Stack Productivity & Analytics",
       color: "#3c3d32",
       image: "/projects/images/e9792f11-4dbd-410c-b48d-d3a9480a5523.jpg",
       hasImage: true,
       mobileImage: "/projects/mobile/vstudy.png",
       imageAlt: "VStudy project screenshot",
-      status: "Case Study",
-      stack: ["React", "Tailwind CSS"],
-      highlights: [
-        "Replace with key feature or technical highlight for VStudy.",
-        "Add your role, stack, and live/GitHub links in src/data/portfolio.ts.",
+      status: "Full-Stack Web App",
+      stack: [
+        "Full-Stack Web",
+        "REST APIs",
+        "PostgreSQL",
+        "Database Design",
+        "Analytics",
       ],
+      highlights: [
+        "Organized digital study and productivity workflows with structured user interactions.",
+        "Backend REST API development and integration paired with relational PostgreSQL database management.",
+        "Activity tracking and data-driven analytics views for monitoring study progress.",
+        "Interactive, user-focused frontend built for clear daily navigation and usability.",
+      ],
+      whatItIs: [
+        "VStudy is a full-stack web application designed to improve the digital study and productivity experience through organized workflows and data-driven insights.",
+        "It brings together structured study management, activity tracking, and analytics so users can stay consistent and review their progress inside one focused interface.",
+      ],
+      howIBuiltIt: [
+        "The application connects an interactive frontend to backend REST APIs backed by PostgreSQL, handling relational database design, data integrity, and structured user interactions end to end.",
+        "Core focus areas span full-stack integration, productivity workflow logic, and translating raw activity logs into clean analytics views.",
+      ],
+      fullPageImage: "/projects/long/vstudy1.png",
+      galleryCaption: "The full page, from header to footer.",
     },
   ] as ProjectItem[],
   stack: [

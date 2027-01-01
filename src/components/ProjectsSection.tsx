@@ -1,17 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
 import { ProjectVisual } from "./ProjectVisual";
-import { ProjectDrawer } from "./ProjectDrawer";
+import { useProjectTransition } from "./CommitTransition";
 
 export function ProjectsSection() {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const total = PORTFOLIO.projects.length;
-
-  const activeProject =
-    activeIndex !== null ? PORTFOLIO.projects[activeIndex] : null;
+  const transition = useProjectTransition();
 
   return (
     <section
@@ -26,18 +23,23 @@ export function ProjectsSection() {
 
       <div id="cards" className="max-w-[1440px] mx-auto">
         {PORTFOLIO.projects.map((project, i) => (
-          <article
+          <Link
             key={project.id}
-            onClick={() => setActiveIndex(i)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
+            href={`/work/${project.id}`}
+            onClick={(e) => {
+              if (
+                transition &&
+                e.button === 0 &&
+                !e.metaKey &&
+                !e.ctrlKey &&
+                !e.shiftKey &&
+                !e.altKey
+              ) {
                 e.preventDefault();
-                setActiveIndex(i);
+                transition.navigateToProject(project);
               }
             }}
-            aria-label={`Open case study for ${project.title}`}
+            aria-label={`View ${project.title} case study`}
             className="project-card group cursor-pointer"
             style={
               {
@@ -75,22 +77,9 @@ export function ProjectsSection() {
             <div className="project-card-right">
               <ProjectVisual project={project} compact />
             </div>
-          </article>
+          </Link>
         ))}
       </div>
-
-      <ProjectDrawer
-        project={activeProject}
-        onClose={() => setActiveIndex(null)}
-        onPrev={() =>
-          setActiveIndex((prev) =>
-            prev === null ? null : (prev - 1 + total) % total
-          )
-        }
-        onNext={() =>
-          setActiveIndex((prev) => (prev === null ? null : (prev + 1) % total))
-        }
-      />
     </section>
   );
 }

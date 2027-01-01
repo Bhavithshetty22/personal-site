@@ -23,11 +23,11 @@ export function PortfolioClient() {
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      duration: 1.25,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.075,
       smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.2,
+      wheelMultiplier: 0.85,
+      touchMultiplier: 1.4,
+      syncTouch: false,
       anchors: true,
     });
     lenis.on("scroll", ScrollTrigger.update);

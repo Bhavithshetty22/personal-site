@@ -225,6 +225,24 @@ export function ParticleWordmark({
       rafId = requestAnimationFrame(tick);
     };
 
+    let isVisible = true;
+    let ready = false;
+    let running = false;
+
+    const ensureLoop = () => {
+      if (prefersReduced || !ready || !isVisible || running) return;
+      running = true;
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const stopLoop = () => {
+      running = false;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
     const start = async () => {
       try {
         await document.fonts.load('400 200px "Anton"');
@@ -233,14 +251,26 @@ export function ParticleWordmark({
         // Proceed immediately if Font Loading API is unavailable
       }
       buildDots();
-      if (prefersReduced) {
-        drawStatic();
-      } else {
-        rafId = requestAnimationFrame(tick);
-      }
+      ready = true;
+      drawStatic();
+      ensureLoop();
     };
 
     start();
+
+    // Pause canvas RAF completely when scrolled off-screen to keep scroll silky 60fps
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = Boolean(entries[0]?.isIntersecting);
+        if (isVisible) {
+          ensureLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { rootMargin: "120px 0px" }
+    );
+    io.observe(wrapper);
 
     const onMove = (e: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
@@ -254,6 +284,7 @@ export function ParticleWordmark({
       target.x = nx;
       target.y = ny;
       target.active = 1;
+      ensureLoop();
     };
 
     const onLeave = () => {
@@ -265,7 +296,7 @@ export function ParticleWordmark({
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
         buildDots();
-        if (prefersReduced) drawStatic();
+        if (prefersReduced || !running) drawStatic();
       }, 150);
     };
 
@@ -275,7 +306,8 @@ export function ParticleWordmark({
     window.addEventListener("resize", onResize);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      io.disconnect();
+      stopLoop();
       window.clearTimeout(resizeTimer);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerleave", onLeave);

@@ -522,15 +522,16 @@ html.has-smooth-cursor * {
 /* Contact animated dot-grid background + cursor glow + interactive heatmap */
 .contact-dot-grid {
   position: absolute;
-  inset: 0;
-  width: 68%;
+  top: -20px;
+  left: -24px;
+  bottom: -20px;
+  width: 72%;
   pointer-events: none;
   background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1.1px, transparent 1.3px);
   background-size: 20px 20px;
-  background-position: 0 0;
   mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.95), transparent);
   -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.95), transparent);
-  will-change: background-position, opacity;
+  will-change: transform, opacity;
 }
 
 .contact-dot-glow {

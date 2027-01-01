@@ -1,8 +1,13 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
+import {
+  ROUTE_TRANSITION_META,
+  useProjectTransition,
+} from "./CommitTransition";
 
 /**
  * Persistent chrome matching reference.html:
@@ -11,10 +16,31 @@ import { PORTFOLIO } from "@/data/portfolio";
  * - Fixed bottom-center commit message pill (only re-renders when section changes)
  */
 export function CommitChrome() {
+  const transition = useProjectTransition();
   const dotRef = useRef<HTMLElement>(null);
   const lastMsgRef = useRef(PORTFOLIO.commits.hero);
   const [commitMsg, setCommitMsg] = useState(PORTFOLIO.commits.hero);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    const meta = ROUTE_TRANSITION_META[href];
+    if (
+      meta &&
+      transition &&
+      e.button === 0 &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.shiftKey &&
+      !e.altKey
+    ) {
+      e.preventDefault();
+      setMenuOpen(false);
+      transition.navigateToRoute(meta);
+    }
+  };
 
   useEffect(() => {
     const sections = Array.from(
@@ -72,9 +98,13 @@ export function CommitChrome() {
       {/* Desktop right-side nav */}
       <nav className="commit-nav" aria-label="Primary navigation">
         {PORTFOLIO.nav.map((item) => (
-          <a key={item.href} href={item.href}>
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={(e) => handleNavClick(e, item.href)}
+          >
             {item.label}
-          </a>
+          </Link>
         ))}
       </nav>
 
@@ -98,14 +128,17 @@ export function CommitChrome() {
           aria-label="Mobile navigation"
         >
           {PORTFOLIO.nav.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
-              onClick={() => setMenuOpen(false)}
+              onClick={(e) => {
+                handleNavClick(e, item.href);
+                if (!ROUTE_TRANSITION_META[item.href]) setMenuOpen(false);
+              }}
               className="font-anton uppercase text-5xl text-[#f7f7f5] hover:text-[#ff6a13] transition"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </div>
       )}
